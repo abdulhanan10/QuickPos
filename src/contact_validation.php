@@ -35,6 +35,8 @@ function validateContact(array $input): array
 
     if ($clean['email'] === '') {
         $errors[] = 'Email is required.';
+    } elseif (strlen($clean['email']) > 254) {
+        $errors[] = 'Email must be 254 characters or fewer.';
     } elseif (filter_var($clean['email'], FILTER_VALIDATE_EMAIL) === false) {
         $errors[] = 'Please enter a valid email address.';
     }
@@ -67,6 +69,8 @@ function validateContactByField(array $input): array
 
     if ($clean['email'] === '') {
         $fieldErrors['email'] = 'Email is required.';
+    } elseif (strlen($clean['email']) > 254) {
+        $fieldErrors['email'] = 'Email must be 254 characters or fewer.';
     } elseif (filter_var($clean['email'], FILTER_VALIDATE_EMAIL) === false) {
         $fieldErrors['email'] = 'Please enter a valid email address.';
     }

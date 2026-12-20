@@ -64,6 +64,16 @@ $tests = [
         return in_array('Name must be 100 characters or fewer.', $errors, true);
     },
 
+    'overly long email is rejected' => static function (): bool {
+        $longEmail = str_repeat('a', 246) . '@example.com'; // 258 chars (> 254 RFC limit)
+        $errors = validateContact([
+            'name' => 'Abdul Hanan',
+            'email' => $longEmail,
+            'message' => 'Testing email length boundary.',
+        ]);
+        return in_array('Email must be 254 characters or fewer.', $errors, true);
+    },
+
     'per-field validation keys match invalid inputs' => static function (): bool {
         $fieldErrors = validateContactByField([
             'name' => 'Sara',
