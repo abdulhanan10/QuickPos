@@ -50,9 +50,9 @@ if (planButtons.length > 0 && messageField) {
   });
 }
 
-// Highlight active section link in the sticky header on scroll.
+// Highlight active section link in the sticky header on scroll (exclude CTA button).
 const trackedSections = document.querySelectorAll('main section[id]');
-const headerSectionLinks = document.querySelectorAll('#primary-nav a[href^="#"]');
+const headerSectionLinks = document.querySelectorAll('#primary-nav a[href^="#"]:not(.button)');
 
 if (trackedSections.length > 0 && headerSectionLinks.length > 0 && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
