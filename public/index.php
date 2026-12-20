@@ -380,6 +380,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 name="email"
                 type="email"
                 autocomplete="email"
+                maxlength="254"
                 value="<?= escapeHtml($old['email']) ?>"
                 placeholder="you@example.com"
                 class="<?= isset($fieldErrors['email']) ? 'input-error' : '' ?>"
