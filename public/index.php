@@ -43,6 +43,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <!-- 1. Navigation & Header -->
   <header class="site-header">
     <div class="container nav-wrap">
@@ -71,7 +72,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- 2. Hero Section -->
     <section class="hero section" id="home">
       <div class="container hero-grid">
