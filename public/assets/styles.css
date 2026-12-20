@@ -180,7 +180,7 @@ textarea:focus-visible {
 }
 
 .nav-links > a:not(.button):hover,
-.nav-links > a.active {
+.nav-links > a:not(.button).active {
   color: var(--green);
 }
 
@@ -278,7 +278,9 @@ textarea:focus-visible {
 /* POS Mockup */
 .dashboard-wrap {
   position: relative;
-  padding: 8px 0 24px;
+  display: grid;
+  gap: 14px;
+  padding: 8px 0;
   min-width: 0;
 }
 
@@ -502,17 +504,17 @@ textarea:focus-visible {
 }
 
 .floating-note {
-  position: absolute;
-  bottom: 0;
-  left: 16px;
   display: flex;
   align-items: center;
   gap: 11px;
+  width: fit-content;
+  max-width: 100%;
+  justify-self: start;
   padding: 12px 16px;
   border-radius: 12px;
   background-color: var(--white);
   border: 1px solid #e3ece5;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-sm);
 }
 
 .floating-check {
@@ -1073,11 +1075,6 @@ textarea:focus-visible {
 
   .nav-links {
     gap: 20px;
-  }
-
-  .floating-note {
-    left: 12px;
-    bottom: 6px;
   }
 }
 
